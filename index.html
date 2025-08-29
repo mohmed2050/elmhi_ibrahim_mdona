@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدونة الماحي - خبرات إذاعية وتلفزيونية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2a4a7f;
+            --accent-color: #d4af37;
+            --text-color: #2d3748;
+            --light-bg: #f8f9fa;
+            --dark-bg: #1a365d;
+            --transition: all 0.3s ease;
+            --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            --header-height: 80px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-top: var(--header-height);
+        }
+        
+        /* التصميم العام */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* شريط التنقل المتجاوب */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            height: var(--header-height);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--accent-color);
+            margin-left: 5px;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        
+        /* قائمة الهAMBURGER */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            height: 25px;
+            cursor: pointer;
+        }
+        
+        .menu-toggle span {
+            width: 100%;
+            height: 3px;
+            background-color: white;
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin: 0 0.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--accent-color);
+        }
+        
+        /* قسم البطل */
+        .hero {
+            background: linear-gradient(135deg, rgba(26, 54, 93, 0.85) 0%, rgba(42, 74, 127, 0.9) 100%), url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: 100% 100%;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 1.2s ease;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            animation: fadeInUp 1.4s ease;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+        
+        /* نبذة عن الماحي */
+        .about {
+            padding: 5rem 0;
+            background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+        
+        .profile-image {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .profile-image:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .profile-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .profile-info {
+            flex: 2;
+        }
+        
+        .profile-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .profile-info h2::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+        
+        .profile-info p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-text {
+            color: #666;
+            font-weight: 500;
+        }
+        
+        /* المقالات */
+        .blog {
+            padding: 5rem 0;
+            background-color: var(--light-bg);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+        
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .post-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .post-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .post-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .post-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .post-card:hover .post-image img {
+            transform: scale(1.1);
+        }
+        
+        .post-category {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .post-content {
+            padding: 1.8rem;
+        }
+        
+        .post-date {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .post-date i {
+            margin-left: 5px;
+        }
+        
+        .post-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            line-height: 1.4;
+        }
+        
+        .post-excerpt {
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+        
+        .post-full-content {
+            display: none;
+            margin-bottom: 1.5rem;
+            color: #444;
+            line-height: 1.8;
+        }
+        
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            color: var(--primary-color);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .read-more i {
+            margin-right: 5px;
+            transition: var(--transition);
+        }
+        
+        .read-more:hover {
+            color: var(--accent-color);
+        }
+        
+        .read-more:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* التعليقات */
+        .comments {
+            margin-top: 2.5rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .comment {
+            border-bottom: 1px solid #eee;
+            padding: 1.5rem 0;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .comment:last-child {
+            border-bottom: none;
+        }
+        
+        .comment-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            flex-wrap: wrap;
+        }
+        
+        .comment-author {
+            font-weight: bold;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+        
+        .comment-author i {
+            margin-left: 8px;
+            color: var(--accent-color);
+        }
+        
+        .comment-date {
+            color: #888;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+        
+        .comment-form {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(26, 54, 93, 0.25);
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(26, 54, 93, 0.3);
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        /* الفيديوهات */
+        .videos {
+            padding: 5rem 0;
+            background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
+        }
+        
+        .video-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .video-title {
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* التذييل */
+        footer {
+            background-color: var(--dark-bg);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 3rem;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+        
+        .footer-section p {
+            margin-bottom: 1.2rem;
+            line-height: 1.8;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .quick-links {
+            list-style: none;
+        }
+        
+        .quick-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .quick-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+        
+        .quick-links a i {
+            margin-left: 8px;
+        }
+        
+        .quick-links a:hover {
+            color: var(--accent-color);
+            transform: translateX(5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* responsiveness */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .profile-image {
+                max-width: 450px;
+                margin: 0 auto 2rem;
+            }
+            
+            .stats {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            :root {
+                --header-height: 70px;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            nav {
+                position: fixed;
+                top: var(--header-height);
+                right: -100%;
+                width: 280px;
+                height: calc(100vh - var(--header-height));
+                background-color: var(--primary-color);
+                transition: var(--transition);
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                overflow-y: auto;
+            }
+            
+            nav.active {
+                right: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                padding: 2rem;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+            
+            nav ul li a {
+                display: block;
+                padding: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .posts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 4rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الرأس -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-microphone-alt"></i>
+                    مدونة <span>الماحي</span>
+                </a>
+                
+                <div class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                
+                <nav id="nav">
+                    <ul>
+                        <li><a href="#hero" class="active">الرئيسية</a></li>
+                        <li><a href="#blog">المقالات</a></li>
+                        <li><a href="#videos">الفيديوهات</a></li>
+                        <li><a href="#">نبذة عني</a></li>
+                        <li><a href="#">اتصل بي</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم البطل -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>مدونة الماحي - رحلة إعلامية ممتدة</h1>
+                <p>منصة لنقل الخبرة والمعرفة في مجال الإعلام والإذاعة والتلفزيون، حيث تجربة ثلاثين عامًا من العطاء والإبداع</p>
+                <a href="#blog" class="cta-button">اكتشف المحتوى <i class="fas fa-arrow-left"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- نبذة عن الماحي -->
+    <section class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="profile-image">
+                    <img src="" alt="صورة الماحي">
+                </div>
+                <div class="profile-info">
+                    <h2>نبذة عن الماحي</h2>
+                    <p>الإعلامي الماحي، أحد عمالقة الإعلام السوداني، أمضى أكثر من ثلاثة عقود في خدمة الإذاعة والتلفزيون، حيث قدم خلالها أعمالاً متميزة أصبحت جزءاً من ذاكرة الإعلام السوداني. يتمتع بحس إعلامي فريد وقدرة على نقل الصورة بكلمات مؤثرة.</p>
+                    <p>أسس الماحي مدرسة إعلامية متميزة، وساهم في تدريب وتأهيل عشرات الإعلاميين الذين أصبحوا نجومًا في مجالهم. يجمع في أسلوبه بين الأصالة والمعاصرة، مما جعل منه مرجعاً للعديد من المحطات الإعلامية.</p>
+                    <p>أنتج وأعد العديد من البرامج الوثائقية والتقارير الإخبارية المهمة، وحصل على عدة جوائز تقديرية لجهوده في تطوير الإعلام السوداني. يهدف من خلال هذه المدونة إلى توثيق خبراته ونقلها للأجيال القادمة.</p>
+                    
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-number">30+</div>
+                            <div class="stat-text">سنة خبرة</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-text">برنامج قدمها</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">100+</div>
+                            <div class="stat-text">إعلامي دربهم</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- أحدث المقالات -->
+    <section class="blog" id="blog">
+        <div class="container">
+            <h2 class="section-title">أحدث المقالات</h2>
+            <div class="posts-grid">
+                <!-- مقال 1 -->
+                <div class="post-card">
+                    <div class="post-image">
+                        <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="صورة المقال">
+                        <div class="post-category">الإذاعة</div>
+                    </div>
+                    <div class="post-content">
+                        <div class="post-date"><i class="far fa-calendar-alt"></i> 15 أغسطس 2025</div>
+                        <h3 class="post-title">تطور الإذاعة في السودان: من الماضي إلى الحاضر</h3>
+                        <p class="post-excerpt">رحلة تطور الإذاعة السودانية منذ نشأتها وحتى العصر الرقمي، والتحديات التي واجهتها والنجاحات التي حققتها.</p>
+                        <div class="post-full-content">
+                            <p>شهدت الإذاعة السودانية تحولات كبيرة على مدى العقود الماضية، بدءًا من البث المحدود في الخمسينات ووصولاً إلى البث الرقمي في العصر الحديث. في هذا المقال، أستعرض أهم المحطات التي مرت بها الإذاعة السودانية والعوامل التي ساهمت في تطورها.</p>
+                            <p>كذلك أتناول التحديات التي واجهت الإذاعة في فترات مختلفة وكيف استطاع العاملون في هذا المجال تجاوزها ببراعة وإصرار، مما جعل الإذاعة السودانية واحدة من أهم المحطات الإذاعية في المنطقة.</p>
+                        </div>
+                        <a href="#" class="read-more toggle-read-more">قراءة المزيد <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+                
+                <!-- مقال 2 -->
+                <div class="post-card">
+                    <div class="post-image">
+                        <img src="" alt="صورة المقال">
+                        <div class="post-category">التلفزيون</div>
+                    </div>
+                    <div class="post-content">
+                        <div class="post-date"><i class="far fa-calendar-alt"></i> 10 أغسطس 2025</div>
+                        <h3 class="post-title">فن إعداد التقارير الإخبارية التلفزيونية</h3>
+                        <p class="post-excerpt">دليل شامل لإعداد تقرير إخباري ناجح، من جمع المعلومات إلى مرحلة المونتاج والإخراج النهائي.</p>
+                        <div class="post-full-content">
+                            <p>إعداد التقرير الإخباري التلفزيوني هو عملية إبداعية تحتاج إلى مهارات متعددة، بدءًا من البحث وجمع المعلومات ووصولاً إلى الصياغة والعرض. في هذا المقال، أشارككم خلاصة خبرتي في هذا المجال مع نصائح عملية يمكن تطبيقها.</p>
+                            <p>سنتناول عناصر التقرير الناجح، كيفية اختيار الزوايا المناسبة، وإجراء المقابلات الفعالة، بالإضافة إلى نصائح تقنية حول الإضاءة والصوت والإخراج. كل هذه العناصر مجتمعة تساعد في إنتاج تقرير إخباري متميز يجذب المشاهد ويؤثر فيه.</p>
+                        </div>
+                        <a href="#" class="read-more toggle-read-more">قراءة المزيد <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+                
+                <!-- مقال 3 -->
+                <div class="post-card">
+                    <div class="post-image">
+                        <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="صورة المقال">
+                        <div class="post-category">مقابلات</div>
+                    </div>
+                    <div class="post-content">
+                        <div class="post-date"><i class="far fa-calendar-alt"></i> 5 أغسطس 2025</div>
+                        <h3 class="post-title">كيفية إجراء مقابلة ناجحة: نصائح عملية</h3>
+                        <p class="post-excerpt">أسرار إجراء المقابلات الإذاعية والتلفزيونية الناجحة، من التحضير إلى التنفيذ وطرح الأسئلة المؤثرة.</p>
+                        <div class="post-full-content">
+                            <p>المقابلة الإعلامية هي حوار هادف يجريه الصحفي مع شخصية ما بهدف الحصول على معلومات أو آراء أو تفسيرات حول موضوع معين. في هذا المقال، أقدم لكم دليلاً شاملاً لإجراء مقابلات ناجحة من خلال خبرة سنوات طويلة في هذا المجال.</p>
+                            <p>سنتطرق إلى كيفية التحضير الجيد للمقابلة، فن صياغة الأسئلة، كيفية إدارة الحوار، والتعامل مع الشخصيات الصعبة. كما سأشارككم بعض التجارب الشخصية التي شكلت نقاط تحول في مسيرتي الإعلامية.</p>
+                        </div>
+                        <a href="#" class="read-more toggle-read-more">قراءة المزيد <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- أحدث الفيديوهات -->
+    <section class="videos">
+        <div class="container">
+            <h2 class="section-title">أحدث الفيديوهات</h2>
+            
+            <!-- فيديو 1 -->
+            <div class="video-item">
+                <h3 class="video-title">لقاء مع الماحي: ذكريات من الأستوديو</h3>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+                </div>
+                <p>في هذا الفيديو، يسترجع الماحي ذكرياته وأبرز اللحظات التي عاشها خلال عمله في الإذاعة والتلفزيون، ويتحدث عن التحديات والإنجازات التي شكلت مسيرته الإعلامية.</p>
+                
+                <!-- التعليقات -->
+                <div class="comments">
+                    <h3>التعليقات (<span id="commentCount">3</span>)</h3>
+                    
+                    <div class="comment">
+                        <div class="comment-header">
+                            <span class="comment-author"><i class="fas fa-user"></i> أحمد محمد</span>
+                            <span class="comment-date">منذ يومين</span>
+                        </div>
+                        <p>شكراً استاذ الماحي على هذه الذكريات الثمينة. نتمنى المزيد من هذه اللقاءات.</p>
+                    </div>
+                    
+                    <div class="comment">
+                        <div class="comment-header">
+                            <span class="comment-author"><i class="fas fa-user"></i> سارة عبد الله</span>
+                            <span class="comment-date">منذ 3 أيام</span>
+                        </div>
+                        <p>فعلاً خبرة تستحق أن تنتقل للأجيال القادمة. شكراً على هذه المساهمة الرائعة.</p>
+                    </div>
+                    
+                    <div class="comment">
+                        <div class="comment-header">
+                            <span class="comment-author"><i class="fas fa-user"></i> عمر البشير</span>
+                            <span class="comment-date">منذ 4 أيام</span>
+                        </div>
+                        <p>أستمع دائماً لنصائحك واستفيد منها في عملي بالإذاعة المحلية. شكراً لك.</p>
+                    </div>
+                    
+                    <!-- نموذج إضافة تعليق -->
+                    <div class="comment-form">
+                        <h3>أضف تعليقك</h3>
+                        <form id="commentForm">
+                            <div class="form-group">
+                                <label for="name">الاسم</label>
+                                <input type="text" id="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">البريد الإلكتروني</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="comment">التعليق</label>
+                                <textarea id="comment" required></textarea>
+                            </div>
+                            <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> نشر التعليق</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>عن المدونة</h3>
+                    <p>مدونة شخصية للإعلامي الماحي تهدف إلى مشاركة الخبرات والمعرفة في مجال الإعلام والإذاعة والتلفزيون. نحن هنا لننقل تراكم الخبرات للأجيال القادمة.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul class="quick-links">
+                        <li><a href="#"><i class="fas fa-arrow-left"></i> الرئيسية</a></li>
+                        <li><a href="#"><i class="fas fa-arrow-left"></i> المقالات</a></li>
+                        <li><a href="#"><i class="fas fa-arrow-left"></i> الفيديوهات</a></li>
+                        <li><a href="#"><i class="fas fa-arrow-left"></i> نبذة عني</a></li>
+                        <li><a href="#"><i class="fas fa-arrow-left"></i> اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>اتصل بنا</h3>
+                    <p><i class="fas fa-envelope"></i> البريد الإلكتروني: almahi.blog@almahee.com</p>
+                    <p><i class="fas fa-phone"></i> الهاتف: +249 123 456 789</p>
+                    <p><i class="fas fa-map-marker-alt"></i> العنوان: الخرطوم، السودان</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; مدونة الماحي 2025</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // تنفيذ القائمة المتجاوبة
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menuToggle');
+            const nav = document.getElementById('nav');
+            
+            menuToggle.addEventListener('click', function() {
+                nav.classList.toggle('active');
+                menuToggle.classList.toggle('active');
+            });
+            
+            // إغلاق القائمة عند النقر على رابط
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    nav.classList.remove('active');
+                });
+            });
+            
+            // تنفيذ وظيفة "اقرأ المزيد"
+            const readMoreButtons = document.querySelectorAll('.toggle-read-more');
+            readMoreButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const postContent = this.previousElementSibling;
+                    if (postContent.style.display === 'block') {
+                        postContent.style.display = 'none';
+                        this.textContent = 'قراءة المزيد ';
+                    } else {
+                        postContent.style.display = 'block';
+                        this.textContent = 'قراءة أقل ';
+                    }
+                    this.innerHTML += '<i class="fas fa-arrow-left"></i>';
+                });
+            });
+            
+            // إضافة تعليق جديد
+            const commentForm = document.getElementById('commentForm');
+            const commentList = document.querySelector('.comments');
+            const commentCount = document.getElementById('commentCount');
+            
+            commentForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('name').value;
+                const commentText = document.getElementById('comment').value;
+                
+                if (name && commentText) {
+                    const now = new Date();
+                    const timeString = getTimeAgo(now);
+                    
+                    const newComment = document.createElement('div');
+                    newComment.className = 'comment';
+                    newComment.innerHTML = `
+                        <div class="comment-header">
+                            <span class="comment-author"><i class="fas fa-user"></i> ${name}</span>
+                            <span class="comment-date">${timeString}</span>
+                        </div>
+                        <p>${commentText}</p>
+                    `;
+                    
+                    commentList.insertBefore(newComment, commentForm.parentElement);
+                    
+                    // تحديث عدد التعليقات
+                    commentCount.textContent = parseInt(commentCount.textContent) + 1;
+                    
+                    // مسح الحقول
+                    document.getElementById('name').value = '';
+                    document.getElementById('email').value = '';
+                    document.getElementById('comment').value = '';
+                    
+                    // تأثير ظهور التعليق الجديد
+                    newComment.style.opacity = '0';
+                    setTimeout(() => {
+                        newComment.style.transition = 'opacity 0.5s ease';
+                        newComment.style.opacity = '1';
+                    }, 10);
+                }
+            });
+            
+            // دالة للحصول على الوقت المنقضي
+            function getTimeAgo(date) {
+                const now = new Date();
+                const diffInSeconds = Math.floor((now - date) / 1000);
+                
+                if (diffInSeconds < 60) {
+                    return 'منذ ثوانٍ';
+                } else if (diffInSeconds < 3600) {
+                    const minutes = Math.floor(diffInSeconds / 60);
+                    return `منذ ${minutes} دقيقة`;
+                } else if (diffInSeconds < 86400) {
+                    const hours = Math.floor(diffInSeconds / 3600);
+                    return `منذ ${hours} ساعة`;
+                } else {
+                    const days = Math.floor(diffInSeconds / 86400);
+                    return `منذ ${days} يوم`;
+                }
+            }
+            
+            // تأثير التمرير السلس للروابط
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
